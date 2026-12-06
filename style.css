@@ -1,7 +1,12 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+h3 {
+    margin: 0 0 8px;
 }
 
 body {
@@ -9,17 +14,27 @@ body {
     background: #F7F6F1;
     color: #34443B;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
 
+/* HEADER */
+
 .header {
-    height: 78px;
+    min-height: 78px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #E8E9E1;
+}
+
+.logoset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .logo {
@@ -30,9 +45,17 @@ body {
     letter-spacing: -1px;
 }
 
+.logoimg {
+    width: 40px;
+    height: auto;
+    display: block;
+}
+
 .logo span {
     color: #A8B5A0;
 }
+
+/* LANGUAGES */
 
 .languages {
     display: flex;
@@ -46,18 +69,38 @@ body {
     color: #85877F;
     cursor: pointer;
     font-size: 12px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang:hover {
+    color: #34443B;
 }
 
 .lang.active {
     color: #34443B;
     font-weight: bold;
+    background: #E8E9E1;
 }
+
+.lang:focus-visible,
+#sendButton:focus-visible {
+    outline: 2px solid #526B59;
+    outline-offset: 3px;
+}
+
+/* MAIN */
 
 .container {
     flex: 1;
     display: flex;
     justify-content: center;
     padding: 90px 20px;
+    background-image: url("assets/fonback1.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
 }
 
 .content {
@@ -75,13 +118,6 @@ body {
     margin-bottom: 25px;
 }
 
-.dot {
-    width: 8px;
-    height: 8px;
-    background: #A8B5A0;
-    border-radius: 50%;
-}
-
 h1 {
     font-size: clamp(38px, 7vw, 62px);
     letter-spacing: -2px;
@@ -96,6 +132,8 @@ h1 {
     line-height: 1.8;
     margin-bottom: 42px;
 }
+
+/* FORM */
 
 form {
     display: flex;
@@ -131,11 +169,17 @@ textarea {
     background: #FAFAF7;
     color: #34443B;
     border-radius: 9px;
+    transition: border-color 0.2s ease;
 }
 
 input:focus,
 textarea:focus {
     border-color: #A8B5A0;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #A5A99F;
 }
 
 textarea {
@@ -144,10 +188,30 @@ textarea {
     line-height: 1.7;
 }
 
+.messset,
+.subset {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.subset {
+    margin: 8px 0 0;
+}
+
+.messlogo,
+.namelogo {
+    width: 30px;
+    height: auto;
+    display: block;
+    margin-bottom: 12px;
+}
+
 .form-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 #counter {
@@ -163,24 +227,33 @@ textarea {
     cursor: pointer;
     font-size: 13px;
     border-radius: 9px;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 #sendButton:hover {
     background: #34443B;
 }
 
+#sendButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 #status {
     margin-top: 15px;
     font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.privacy {
+/* .privacy {
     margin-top: 25px;
-    color: #85877F;
+    color: #3D3E39;
     font-size: 12px;
     text-align: center;
-}
+} */
+
+/* FOOTER */
 
 footer {
     border-top: 1px solid #E8E9E1;
@@ -192,7 +265,45 @@ footer {
     letter-spacing: 1px;
 }
 
+.end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.endimg {
+    width: 80px;
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+}
+
+.textend {
+    min-width: 0;
+}
+
+.textend h3 {
+    font-size: 12px;
+}
+
+.textend p {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.divaider {
+    width: 2px;
+    height: 40px;
+    background-color: #85877F;
+    flex-shrink: 0;
+}
+
 /* TABLET */
+
 @media (min-width: 601px) and (max-width: 1023px) {
     .container {
         padding: 75px 35px;
@@ -201,12 +312,37 @@ footer {
     .content {
         max-width: 560px;
     }
+
+    .endimg {
+        width: 65px;
+    }
 }
 
 /* MOBILE */
+
+@media (max-width: 768px) {
+    .container {
+        background-image: url("assets/fonformoble.png");
+        background-attachment: scroll;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+}
+
+@media (max-width: 650px) {
+    .textend {
+        display: none;
+    }
+
+    .end {
+        width: 70%;
+    }
+}
+
 @media (max-width: 600px) {
     .header {
-        height: 68px;
+        min-height: 68px;
         padding: 0 20px;
     }
 
@@ -244,13 +380,35 @@ footer {
 
     footer {
         padding: 22px;
-        flex-direction: column;
-        gap: 10px;
+    }
+
+    .end {
+        width: 75%;
+    }
+
+    .endimg {
+        width: 65px;
     }
 }
 
 @media (max-width: 360px) {
     h1 {
         font-size: 35px;
+    }
+
+    .header {
+        padding: 0 14px;
+    }
+
+    .languages {
+        gap: 2px;
+    }
+
+    .lang {
+        padding: 8px 6px;
+    }
+
+    .end {
+        width: 90%;
     }
 }
