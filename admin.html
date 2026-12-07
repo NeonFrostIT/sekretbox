@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F7F6F1">
-
     <meta name="robots" content="noindex, nofollow">
 
     <title>Admin — Anonymous Inbox</title>
@@ -19,19 +17,50 @@
     <!-- HEADER -->
 
     <header class="header">
-        <div class="logoset">
+
+        <a class="logoset" href="index.html" aria-label="Anonymous Inbox">
             <div class="logo-icon">in.</div>
 
-            <div>
+            <div class="logo-text">
                 <h2>inbox<span>.</span></h2>
                 <p>ADMIN PANEL</p>
             </div>
+        </a>
+
+        <div class="header-right">
+
+            <nav class="languages" aria-label="Language">
+
+                <button
+                    type="button"
+                    class="lang active"
+                    data-lang="kz"
+                    aria-pressed="true"
+                >KZ</button>
+
+                <button
+                    type="button"
+                    class="lang"
+                    data-lang="ru"
+                    aria-pressed="false"
+                >RU</button>
+
+                <button
+                    type="button"
+                    class="lang"
+                    data-lang="en"
+                    aria-pressed="false"
+                >EN</button>
+
+            </nav>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span data-i18n="privateWorkspace">Private workspace</span>
+            </div>
+
         </div>
 
-        <div class="header-status">
-            <span class="status-dot"></span>
-            <span>Private workspace</span>
-        </div>
     </header>
 
 
@@ -39,7 +68,7 @@
 
     <main class="container">
 
-        <!-- LOGIN -->
+
 
         <section id="loginSection" class="login-section">
 
@@ -49,30 +78,41 @@
                     <span>✦</span>
                 </div>
 
-                <p class="eyebrow">ADMINISTRATION</p>
+                <p class="eyebrow" data-i18n="administration">
+                    ADMINISTRATION
+                </p>
 
-                <h1>Welcome back.</h1>
+                <h1 data-i18n="welcome">
+                    Welcome back.
+                </h1>
 
-                <p class="login-description">
+                <p class="login-description" data-i18n="loginDescription">
                     Войдите в систему, чтобы просматривать анонимные сообщения.
                 </p>
 
+
                 <form id="loginForm">
 
-                    <label for="email">EMAIL ADDRESS</label>
+                    <label for="email" data-i18n="emailLabel">
+                        EMAIL ADDRESS
+                    </label>
 
                     <input
                         id="email"
+                        name="email"
                         type="email"
                         placeholder="admin@example.com"
                         autocomplete="username"
                         required
                     >
 
-                    <label for="password">PASSWORD</label>
+                    <label for="password" data-i18n="passwordLabel">
+                        PASSWORD
+                    </label>
 
                     <input
                         id="password"
+                        name="password"
                         type="password"
                         placeholder="Введите пароль"
                         autocomplete="current-password"
@@ -83,11 +123,16 @@
                         Войти в панель →
                     </button>
 
-                    <p id="loginStatus" class="status-text" role="status" aria-live="polite"></p>
+                    <p
+                        id="loginStatus"
+                        class="status-text"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
 
                 </form>
 
-                <p class="login-footer">
+                <p class="login-footer" data-i18n="secureAccess">
                     Secure administrator access
                 </p>
 
@@ -96,70 +141,151 @@
         </section>
 
 
+
         <!-- ADMIN PANEL -->
 
         <section id="panel" hidden>
 
+
+            <!-- DASHBOARD HEADING -->
+
             <div class="dashboard-heading">
 
                 <div>
-                    <p class="eyebrow">DASHBOARD</p>
-                    <h1>Сообщения</h1>
 
-                    <p class="dashboard-description">
+                    <p class="eyebrow" data-i18n="dashboard">
+                        DASHBOARD
+                    </p>
+
+                    <h1 data-i18n="messagesTitle">
+                        Сообщения
+                    </h1>
+
+                    <p
+                        class="dashboard-description"
+                        data-i18n="dashboardDescription"
+                    >
                         Здесь собраны анонимные сообщения пользователей.
                     </p>
+
                 </div>
 
-                <button id="logoutButton" class="logout-button" type="button">
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                    type="button"
+                    data-i18n="logout"
+                >
                     Выйти
                 </button>
 
             </div>
 
 
+
             <!-- STATISTICS -->
 
             <div class="stats-grid">
 
-                <div class="stat-card">
-                    <span class="stat-label">ВСЕГО СООБЩЕНИЙ</span>
-                    <h2 id="totalCount">0</h2>
-                    <p>Входящие сообщения</p>
-                </div>
+                <article class="stat-card">
 
-                <div class="stat-card">
-                    <span class="stat-label">ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ</span>
+                    <span class="stat-icon">✉</span>
+
+                    <span
+                        class="stat-label"
+                        data-i18n="totalMessages"
+                    >
+                        ВСЕГО СООБЩЕНИЙ
+                    </span>
+
+                    <h2 id="totalCount">0</h2>
+
+                    <p data-i18n="totalHint">
+                        Входящие сообщения
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">◷</span>
+
+                    <span
+                        class="stat-label"
+                        data-i18n="lastUpdate"
+                    >
+                        ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ
+                    </span>
+
                     <h2 id="lastUpdate">—</h2>
-                    <p>Время загрузки</p>
-                </div>
+
+                    <p data-i18n="lastUpdateHint">
+                        Время загрузки
+                    </p>
+
+                </article>
 
             </div>
 
 
-            <!-- MESSAGES -->
+
+            <!-- MESSAGES HEADER -->
 
             <div class="messages-header">
 
                 <div>
-                    <h2>Входящие</h2>
-                    <p>Список полученных сообщений</p>
+
+                    <p class="eyebrow" data-i18n="inbox">
+                        INBOX
+                    </p>
+
+                    <h2 data-i18n="incoming">
+                        Входящие
+                    </h2>
+
+                    <p data-i18n="incomingDescription">
+                        Список полученных сообщений
+                    </p>
+
                 </div>
 
-                <button id="refreshButton" class="refresh-button" type="button">
+                <button
+                    id="refreshButton"
+                    class="refresh-button"
+                    type="button"
+                >
                     ↻ Обновить
                 </button>
 
             </div>
 
-            <p id="status" class="dashboard-status" role="status" aria-live="polite"></p>
+
+
+            <p
+                id="status"
+                class="dashboard-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- MESSAGE LIST -->
 
             <div id="messagesList" class="messages-list">
 
                 <div class="empty-state">
+
                     <div class="empty-icon">✉</div>
-                    <h3>Пока нет сообщений</h3>
-                    <p>Новые сообщения появятся здесь.</p>
+
+                    <h3 data-i18n="emptyTitle">
+                        Пока нет сообщений
+                    </h3>
+
+                    <p data-i18n="emptyDescription">
+                        Новые сообщения появятся здесь.
+                    </p>
+
                 </div>
 
             </div>
@@ -169,15 +295,21 @@
     </main>
 
 
+
     <!-- FOOTER -->
 
     <footer>
+
         <span>ANONYMOUS INBOX</span>
-        <span>Private space for honest thoughts.</span>
+
+        <span data-i18n="footerText">
+            Private space for honest thoughts.
+        </span>
+
     </footer>
 
 
-    <!-- SCRIPTS -->
+
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
