@@ -1,134 +1,164 @@
 
 <!DOCTYPE html>
-<html lang="kz">
+<html lang="kk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F7F6F1">
-
-    <meta name="description" content="Anonymous Inbox — пространство для анонимных сообщений и поддержки.">
-
-    <title>Anonymous Inbox</title>
-
+    <meta name="description" content="Anonymous Inbox — платформа анонимной поддержки школьников.">
+    <title>Anonymous Inbox | Қолдау платформасы</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header class="header">
         <div class="logoset">
             <img src="assets/logo.jpg" alt="Inbox logo" class="logoimg">
-            <a href="#" class="logo">inbox<span>.</span></a>
+            <a href="#" class="logo" aria-label="Anonymous Inbox">inbox<span>.</span></a>
         </div>
 
-        <div class="languages" aria-label="Выбор языка">
+        <nav class="languages" aria-label="Тілді таңдау">
             <button type="button" class="lang active" data-lang="kz" aria-pressed="true">KZ</button>
             <button type="button" class="lang" data-lang="ru" aria-pressed="false">RU</button>
             <button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        </nav>
     </header>
 
     <main class="container">
-        <div class="content">
-
+        <div class="content content-wide">
             <div class="tag">
-                <span id="tag">АНОНИМДІ ХАБАРЛАМАЛАР</span>
+                <span id="tag">ОҚУШЫЛАРҒА АРНАЛҒАН ПЛАТФОРМА</span>
             </div>
 
-            <h1 id="title">
-                QR көмек.<br>
-                Балаға қолжетімді қолдау.
-            </h1>
+            <h1 id="title">Саған қажет қолдау<br>бір қадам жақын.</h1>
 
             <p class="description" id="description">
-                Айтарың бар ма? Анонимді хабарлама қалдыр. Атың қажет емес.
+                Қажетті бөлімді таңда. Өз ойыңды немесе өтінішіңді
+                анонимді түрде қалдыр.
             </p>
 
-            <form id="messageForm">
-
-                <div class="subset">
-                    <img src="assets/nameimg.png" alt="" class="namelogo">
-
-                    <label id="subjectLabel" for="subject">
-                        Аты <span>(МІНДЕТТІ ЕМЕС)</span>
-                    </label>
+            <section aria-labelledby="sectionsTitle">
+                <div class="section-heading">
+                    <h2 id="sectionsTitle">Негізгі бөлімдер</h2>
+                    <p id="sectionsHint">Жалғастыру үшін бір бөлімді таңда.</p>
                 </div>
 
-                <input
-                    type="text"
-                    id="subject"
-                    maxlength="100"
-                    placeholder="Хабарлама тақырыбы..."
-                    autocomplete="off"
-                >
+                <div class="sections-grid" id="sectionsGrid">
+                    <button class="section-card" type="button" data-section="help">
+                        <span class="section-number">01</span>
+                        <span class="section-title" data-card-title="help">Көмек сұрау</span>
+                        <span class="section-description" data-card-desc="help">Маманға өтініш қалдыру немесе кездесуге жазылу.</span>
+                        <span class="section-arrow" aria-hidden="true">↗</span>
+                    </button>
 
-                <div class="messset">
-                    <img src="assets/messimg.png" alt="" class="messlogo">
+                    <button class="section-card" type="button" data-section="support">
+                        <span class="section-number">02</span>
+                        <span class="section-title" data-card-title="support">Қолдау қызметі</span>
+                        <span class="section-description" data-card-desc="support">Әлеуметтік педагог, психолог және сынып жетекшісіне жүгіну.</span>
+                        <span class="section-arrow" aria-hidden="true">↗</span>
+                    </button>
 
-                    <label id="messageLabel" for="message">
-                        ХАБАРЛАМАҢ
-                    </label>
+                    <button class="section-card" type="button" data-section="safety">
+                        <span class="section-number">03</span>
+                        <span class="section-title" data-card-title="safety">Қауіпсіз мектеп</span>
+                        <span class="section-description" data-card-desc="safety">Буллингтің алдын алу және қауіпсіздік ережелері.</span>
+                        <span class="section-arrow" aria-hidden="true">↗</span>
+                    </button>
+
+                    <button class="section-card" type="button" data-section="resources">
+                        <span class="section-number">04</span>
+                        <span class="section-title" data-card-title="resources">Пайдалы ресурстар</span>
+                        <span class="section-description" data-card-desc="resources">Ұсыныстар, бейнероликтер және сауалнамалар.</span>
+                        <span class="section-arrow" aria-hidden="true">↗</span>
+                    </button>
+
+                    <button class="section-card" type="button" data-section="feedback">
+                        <span class="section-number">05</span>
+                        <span class="section-title" data-card-title="feedback">Кері байланыс</span>
+                        <span class="section-description" data-card-desc="feedback">Ұсыныс қалдыру және іс-шараларды бағалау.</span>
+                        <span class="section-arrow" aria-hidden="true">↗</span>
+                    </button>
                 </div>
+            </section>
 
-                <textarea
-                    id="message"
-                    maxlength="3000"
-                    required
-                    placeholder="Ойыңды осында жаз..."
-                ></textarea>
+            <section id="formSection" class="form-section" hidden>
+                <div class="form-section-heading">
+                    <div>
+                        <p class="form-eyebrow" id="formEyebrow">ТАҢДАЛҒАН БӨЛІМ</p>
+                        <h2 id="selectedSectionTitle">Көмек сұрау</h2>
+                        <p id="selectedSectionDescription">Өтінішіңді осында қалдыр.</p>
+                    </div>
 
-                <div class="form-footer">
-                    <span id="counter" aria-live="polite">0 / 3000</span>
-
-                    <button type="submit" id="sendButton">
-                        Жіберу →
+                    <button type="button" id="backButton" class="back-button">
+                        ← <span id="backText">Бөлімдерге қайту</span>
                     </button>
                 </div>
 
-                <p id="status" role="status" aria-live="polite"></p>
+                <form id="messageForm" novalidate>
+                    <div class="subset">
+                        <label id="subjectLabel" for="subject">
+                            Тақырып <span>(МІНДЕТТІ ЕМЕС)</span>
+                        </label>
+                    </div>
 
-            </form>
+                    <input
+                        type="text"
+                        id="subject"
+                        maxlength="100"
+                        placeholder="Хабарлама тақырыбы..."
+                        autocomplete="off"
+                    >
 
-            <!-- <p class="privacy" id="privacy">
-                Атың сұралмайды.
-            </p> -->
+                    <div class="messset">
+                        <label id="messageLabel" for="message">ХАБАРЛАМА</label>
+                    </div>
 
+                    <textarea
+                        id="message"
+                        maxlength="3000"
+                        required
+                        placeholder="Ойыңды осында жаз..."
+                        aria-describedby="counter status"
+                    ></textarea>
+
+                    <div class="form-footer">
+                        <span id="counter" aria-live="polite">0 / 3000</span>
+                        <button type="submit" id="sendButton">Жіберу →</button>
+                    </div>
+
+                    <p id="status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
         </div>
     </main>
 
     <footer>
         <div class="end">
-
             <img src="assets/safe.png" alt="" class="endimg">
-
             <div class="textend">
-                <h3 id="end1">100% анонимді</h3>
-                <p id="small1">Жеке деректер талап етілмейді</p>
+                <h3 id="end1">Анонимді өтініш</h3>
+                <p id="small1">Атыңды көрсету міндетті емес</p>
             </div>
 
-            <span class="divaider"></span>
+            <span class="divaider" aria-hidden="true"></span>
 
             <img src="assets/leaf.png" alt="" class="endimg">
-
             <div class="textend">
                 <h3 id="end2">Қауіпсіз кеңістік</h3>
                 <p id="small2">Әр ойың маңызды</p>
             </div>
 
-            <span class="divaider"></span>
+            <span class="divaider" aria-hidden="true"></span>
 
             <img src="assets/heart.png" alt="" class="endimg">
-
             <div class="textend">
-                <h3 id="end3">Сен жалғыз емессің</h3>
-                <p id="small3">Біз сені тыңдауға дайынбыз</p>
+                <h3 id="end3">Сені тыңдаймыз</h3>
+                <p id="small3">Қолдау көрсетуге дайынбыз</p>
             </div>
-
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
     <script src="script.js"></script>
-
 </body>
 </html>
